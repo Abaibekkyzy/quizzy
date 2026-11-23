@@ -14,4 +14,9 @@ public class HomeController {
 
     @GetMapping(value="/signUp")
     public String signUpPage() {return "signupPage";}
+
+    @GetMapping(value="/addQuizPage")
+    public String addQuizPage(){
+        return "addQuizPage";
+    }
 }

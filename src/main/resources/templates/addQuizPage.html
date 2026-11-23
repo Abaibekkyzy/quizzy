@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
+        layout:decorate="~{main_layout}">
+
+    <body>
+        <div layout:fragment="content" class="page-content mb-5">
+            <div class="row">
+                <div class="col-6 mx-auto">
+                    <form method="post" th:action="@{/to-add-quiz}">
+
+                        <div class="header">
+                            <div class="row mt-3 text-center">
+                                <div class="col-12">
+                                    <h2>CREATE NEW QUIZ</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <label> Quiz title</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <input type="text" class="form-control" required placeholder="Quiz title"
+                                       name="quiz_title">
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-8">
+                                <label>Description</label>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <input type="text" class="form-control" required placeholder="Description"
+                                       name="quiz_description">
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <label>Question 1</label>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <input type="text" class="form-control" required placeholder="Description"
+                                       name="quiz_description">
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-8">
+                                <label>Answers</label>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-8">
+                                <input type="text" class="form-control" required placeholder="Answer 1"
+                                       name="answer_1">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-8">
+                                <input type="text" class="form-control" required placeholder="Answer 2"
+                                       name="answer_2">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-8">
+                                <input type="text" class="form-control" required placeholder="Answer 3"
+                                       name="answer_3">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-8">
+                                <input type="text" class="form-control" required placeholder="Answer 4"
+                                       name="answer_4">
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-8">
+                                <button type="button" class="btn btn-outline-primary">Add Question</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
