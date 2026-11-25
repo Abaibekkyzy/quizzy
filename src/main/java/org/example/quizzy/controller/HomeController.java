@@ -3,6 +3,8 @@ package org.example.quizzy.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class HomeController {
@@ -12,11 +14,16 @@ public class HomeController {
         return "index";
     }
 
-    @GetMapping(value="/signUp")
+    @GetMapping(value="/signupPage")
     public String signUpPage() {return "signupPage";}
+
+    @GetMapping(value="/signinPage")
+    public String signInPage() {return "signinPage";}
 
     @GetMapping(value="/addQuizPage")
     public String addQuizPage(){
         return "addQuizPage";
     }
+
+
 }

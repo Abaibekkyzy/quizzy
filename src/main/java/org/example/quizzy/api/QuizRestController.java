@@ -10,7 +10,7 @@ import java.util.List;
 @RestController
 @RequestMapping(value="/quiz")
 @RequiredArgsConstructor
-public class QuizRestController {
+public class QuizRestController {  //Quiz-дермен REST API арқылы жұмыс істейді: алу, бір Quiz-ді алу, жаңа Quiz құру.
     private final QuizService quizService;
 
     @GetMapping
@@ -27,4 +27,5 @@ public class QuizRestController {
     public Quiz createQuiz(@RequestBody Quiz quiz){
         return quizService.addQuiz(quiz);
     }
+
 }

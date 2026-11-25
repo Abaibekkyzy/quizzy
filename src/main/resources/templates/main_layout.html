@@ -161,10 +161,10 @@
                         <a class="nav-link active" th:href="@{/addQuizPage}">Add Quizzes</a>
                     </li>
                     <li class="nav-item" sec:authorize="Anonymous()">
-                        <a class="nav-link active"  th:href="@{/}">Sign in</a>
+                        <a class="nav-link active"  th:href="@{/signinPage}">Sign in</a>
                     </li>
                     <li class="nav-item" sec:authorize="Anonymous()">
-                        <a class="nav-link active"  th:href="@{/signUp}">Sign up</a>
+                        <a class="nav-link active"  th:href="@{/signupPage}">Sign up</a>
                     </li>
                     <li class="nav-item" sec:authorize="Authenticated()">
                         <a class="nav-link active"  th:href="@{/}">Profile</a>

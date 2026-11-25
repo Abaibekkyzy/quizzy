@@ -1,99 +1,177 @@
+
 <!DOCTYPE html>
 <html lang="en"
-        xmlns:th="http://www.thymeleaf.org"
-        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-        xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity4"
-        layout:decorate="~{main_layout}">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="main_layout.html">
 
-    <body>
-        <div layout:fragment="content" class="page-content mb-5">
-            <div class="row">
-                <div class="col-6 mx-auto">
-                    <form method="post" th:action="@{/to-add-quiz}">
+<div layout:fragment="content">
 
-                        <div class="header">
-                            <div class="row mt-3 text-center">
-                                <div class="col-12">
-                                    <h2>CREATE NEW QUIZ</h2>
-                                </div>
-                            </div>
-                        </div>
+    <div class="container mt-5">
+        <div class="col-md-8 mx-auto">
 
-                        <div class="row mt-2">
-                            <div class="col-12">
-                                <label> Quiz title</label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-12">
-                                <input type="text" class="form-control" required placeholder="Quiz title"
-                                       name="quiz_title">
-                            </div>
-                        </div>
+            <h2 class="mb-4">Create New Quiz</h2>
 
-                        <div class="row mt-3">
-                            <div class="col-8">
-                                <label>Description</label>
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-12">
-                                <input type="text" class="form-control" required placeholder="Description"
-                                       name="quiz_description">
-                            </div>
-                        </div>
+            <form method="post" th:action="@{/to-add-quiz}">
 
-                        <div class="row mt-3">
-                            <div class="col-12">
-                                <label>Question 1</label>
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-12">
-                                <input type="text" class="form-control" required placeholder="Description"
-                                       name="quiz_description">
-                            </div>
-                        </div>
-
-                        <div class="row mt-3">
-                            <div class="col-8">
-                                <label>Answers</label>
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-8">
-                                <input type="text" class="form-control" required placeholder="Answer 1"
-                                       name="answer_1">
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-8">
-                                <input type="text" class="form-control" required placeholder="Answer 2"
-                                       name="answer_2">
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-8">
-                                <input type="text" class="form-control" required placeholder="Answer 3"
-                                       name="answer_3">
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-8">
-                                <input type="text" class="form-control" required placeholder="Answer 4"
-                                       name="answer_4">
-                            </div>
-                        </div>
-
-                        <div class="row mt-3">
-                            <div class="col-8">
-                                <button type="button" class="btn btn-outline-primary">Add Question</button>
-                            </div>
-                        </div>
-
-                    </form>
+                <!-- Quiz Title -->
+                <div class="mb-3">
+                    <label class="form-label">Quiz Title</label>
+                    <input type="text"
+                           name="quiz_title"
+                           class="form-control"
+                           placeholder="Enter quiz title..."
+                           required>
                 </div>
-            </div>
+
+                <!-- Quiz Description -->
+                <div class="mb-4">
+                    <label class="form-label">Description</label>
+                    <textarea name="quiz_description"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Enter quiz description..."
+                              required></textarea>
+                </div>
+
+                <hr>
+
+                <!-- Questions will appear here -->
+                <div id="questions-container"></div>
+
+                <!-- Add another question -->
+                <button type="button"
+                        class="btn btn-outline-success w-100 mb-4"
+                        onclick="addQuestion()">
+                    + Add Another Question
+                </button>
+
+                <!-- Create Quiz -->
+                <button type="submit"
+                        class="btn btn-success w-100">
+                    Create Quiz
+                </button>
+
+            </form>
+
         </div>
-    </body>
+    </div>
+
+
+    <script>
+
+        // Question counter
+        let questionCount = 0;
+
+
+        // Adds a new Question
+        function addQuestion() {
+
+            // Question index
+            let number = questionCount;
+
+            // Create Question block
+            let questionDiv = document.createElement("div");
+
+            questionDiv.className = "mb-4";
+
+            questionDiv.innerHTML = `
+
+                <h4 class="mb-3">Question ${number + 1}</h4>
+
+                <!-- Question text -->
+                <div class="mb-3">
+                    <textarea name="question_text_${number}"
+                              class="form-control"
+                              rows="2"
+                              placeholder="Enter your question..."
+                              required></textarea>
+                </div>
+
+                <label class="form-label">Answer options</label>
+
+                <!-- Answer 1 -->
+                <div class="input-group mb-2">
+                    <div class="input-group-text">
+                        <input type="radio"
+                               name="correct_answer_${number}"
+                               value="1"
+                               required>
+                    </div>
+
+                    <input type="text"
+                           name="answer1_${number}"
+                           class="form-control"
+                           placeholder="Answer 1"
+                           required>
+                </div>
+
+                <!-- Answer 2 -->
+                <div class="input-group mb-2">
+                    <div class="input-group-text">
+                        <input type="radio"
+                               name="correct_answer_${number}"
+                               value="2">
+                    </div>
+
+                    <input type="text"
+                           name="answer2_${number}"
+                           class="form-control"
+                           placeholder="Answer 2"
+                           required>
+                </div>
+
+                <!-- Answer 3 -->
+                <div class="input-group mb-2">
+                    <div class="input-group-text">
+                        <input type="radio"
+                               name="correct_answer_${number}"
+                               value="3">
+                    </div>
+
+                    <input type="text"
+                           name="answer3_${number}"
+                           class="form-control"
+                           placeholder="Answer 3"
+                           required>
+                </div>
+
+                <!-- Answer 4 -->
+                <div class="input-group mb-2">
+                    <div class="input-group-text">
+                        <input type="radio"
+                               name="correct_answer_${number}"
+                               value="4">
+                    </div>
+
+                    <input type="text"
+                           name="answer4_${number}"
+                           class="form-control"
+                           placeholder="Answer 4"
+                           required>
+                </div>
+
+                <small class="text-muted">
+                    Select the radio button to mark the correct answer.
+                </small>
+
+                <hr class="mt-4">
+
+            `;
+
+            // Add Question to the container
+            document.getElementById("questions-container")
+                .appendChild(questionDiv);
+
+            // Increase Question counter
+            questionCount++;
+        }
+
+
+        // Add the first Question automatically
+        addQuestion();
+
+    </script>
+
+</div>
 </html>

@@ -3,7 +3,6 @@ import lombok.RequiredArgsConstructor;
 import org.example.quizzy.model.Quiz;
 import org.example.quizzy.repository.QuizRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -23,6 +22,7 @@ public class QuizService {
     }
 
     public Quiz addQuiz(Quiz quiz){
+
         return quizRepository.save(quiz);
     }
 }

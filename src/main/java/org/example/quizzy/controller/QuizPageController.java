@@ -17,7 +17,7 @@ import java.util.Map;
 
 @Controller
 @RequiredArgsConstructor
-public class QuizPageController {
+public class QuizPageController { //Quiz ойнау бетін ашады, сұрақтары мен жауаптарын HTML бетіне жібереді.
     private final QuizService quizService;
     private final AnswerOptionService answerOptionService;
     private final QuestionService questionService;

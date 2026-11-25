@@ -12,7 +12,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(value="/api/quiz")
-public class QuizController {
+public class QuizController { //Quiz тізімін API арқылы JSON форматында қайтарады. QuizRestController-мен функциясы қайталанады.
 
     private final QuizService quizService;
 
@@ -20,4 +20,6 @@ public class QuizController {
     public List<Quiz> getQuizList(){
         return quizService.getQuizzes();
     }
+
+
 }
