@@ -17,19 +17,25 @@ public class UserService implements UserDetailsService {
 
 
 
-    public User addUser(User user){
-        User newUser = userRepository.findByEmail(user.getEmail());
-        if(newUser == null){
-            user.setPassword(passwordEncoder.encode(user.getPassword()));
-            return userRepository.save(user);
+    public User addUser(User user) {
+        User existingUser = userRepository.findByEmail(user.getEmail());
+        if (existingUser != null) {
+            throw new RuntimeException("Email already exists");
         }
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
 
-        return null;
+        return userRepository.save(user);
     }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return null;
+
+        User user = userRepository.findByEmail(username);
+        if(user!=null){
+            return user;
+        }else{
+            throw new UsernameNotFoundException("User Not found");
+        }
     }
 
 //    public User updatePassword(String newPassword, String oldPassword){

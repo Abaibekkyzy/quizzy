@@ -4,7 +4,7 @@ import org.example.quizzy.service.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -14,7 +14,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@EnableGlobalMethodSecurity(prePostEnabled = true)
+@EnableMethodSecurity
 public class SecurityConfig {
 
 
@@ -50,21 +50,21 @@ public class SecurityConfig {
                         .anyRequest().permitAll()
                 )
 
-//                .formLogin(form -> form
-//                        .loginPage("/sign-in-page")
-//                        .loginProcessingUrl("/to-enter")
-//                        .defaultSuccessUrl("/profile", true)
-//                        .failureUrl("/sign-in-page?autherror")
-//                        .usernameParameter("user_email")
-//                        .passwordParameter("user_password")
-//                        .permitAll()
-//                )
+                .formLogin(form -> form
+                        .loginPage("/signinPage")
+                        .loginProcessingUrl("/to-enter")
+                        .defaultSuccessUrl("/profile", true)
+                        .failureUrl("/sign-in-page?autherror")
+                        .usernameParameter("user_email")
+                        .passwordParameter("user_password")
+                        .permitAll()
+                )
 
-//                .logout(logout -> logout
-//                        .logoutUrl("/sign-out")
-//                        .logoutSuccessUrl("/sign-in-page")
-//                        .permitAll()
-//                )
+                .logout(logout -> logout
+                        .logoutUrl("/sign-out")
+                        .logoutSuccessUrl("/signinPage")
+                        .permitAll()
+                )
 
                 .csrf(csrf -> csrf.disable());
 

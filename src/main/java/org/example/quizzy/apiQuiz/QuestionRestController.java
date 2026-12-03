@@ -1,4 +1,4 @@
-package org.example.quizzy.api;
+package org.example.quizzy.apiQuiz;
 
 import lombok.RequiredArgsConstructor;
 import org.example.quizzy.model.Question;
