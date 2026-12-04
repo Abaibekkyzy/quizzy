@@ -8,14 +8,14 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.List;
+
 public class UserService implements UserDetailsService {
 
     @Autowired
     private UserRepository userRepository;
     @Autowired
     private PasswordEncoder passwordEncoder;
-
-
 
     public User addUser(User user) {
         User existingUser = userRepository.findByEmail(user.getEmail());
@@ -38,10 +38,8 @@ public class UserService implements UserDetailsService {
         }
     }
 
-//    public User updatePassword(String newPassword, String oldPassword){
-//        if(passwordEncoder.matches(oldPassword,newPassword)){
-//
-//        }
-//        return null;
-//    }
+    public List<User> findAllUsers() {
+        return userRepository.findAll();
+    }
+
 }

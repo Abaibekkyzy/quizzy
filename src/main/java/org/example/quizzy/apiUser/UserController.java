@@ -12,11 +12,11 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @PostMapping("/register")
+    @PostMapping("/to-sign-up")
     public String register(User user) {
 
         userService.addUser(user);
 
-        return "redirect:/login";
+        return "redirect:/profile";
     }
 }
