@@ -42,4 +42,20 @@ public class UserService implements UserDetailsService {
         return userRepository.findAll();
     }
 
+    public User getUser(Long id) {return userRepository.findById(id).get();}
+
+    public void deleteUser(Long id){ userRepository.deleteById(id);
+    }
+
+    public User updateUser(User user) {
+
+        User existingUser = userRepository.findById(user.getId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        existingUser.setUsername(user.getUsername());
+        existingUser.setEmail(user.getEmail());
+
+        return userRepository.save(existingUser);
+    }
+
 }

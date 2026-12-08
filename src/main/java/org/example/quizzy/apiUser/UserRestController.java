@@ -15,11 +15,26 @@ public class UserRestController {
     private final UserService userService;
 
     @GetMapping
-    public List<User> findAll() { return userService.findAllUsers();}
+    public List<User> userList() { return userService.findAllUsers();}
 
     @PostMapping
-    public User saveUser(@RequestBody User user) {
+    public User addUser(@RequestBody User user) {
         return userService.addUser(user);
+    }
+
+    @GetMapping("/{id}")
+    public User getUser(@PathVariable Long id) {
+        return userService.getUser(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+    }
+
+    @PutMapping
+    public User updateUser(@RequestBody User user) {
+        return userService.updateUser(user);
     }
 
 }
