@@ -57,5 +57,8 @@ public class UserService implements UserDetailsService {
 
         return userRepository.save(existingUser);
     }
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
 
 }

@@ -60,7 +60,7 @@
       }
 
       function loadUserProfile() {
-        fetch("/user/1")
+        fetch("/user/me")
                 .then(response => {
                   if (!response.ok) {
                     throw new Error("Profile could not be loaded");

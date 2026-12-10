@@ -3,6 +3,7 @@ package org.example.quizzy.apiUser;
 import lombok.RequiredArgsConstructor;
 import org.example.quizzy.model.User;
 import org.example.quizzy.service.UserService;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,6 +36,12 @@ public class UserRestController {
     @PutMapping
     public User updateUser(@RequestBody User user) {
         return userService.updateUser(user);
+    }
+
+    @GetMapping("/me")
+    public User getCurrentUser(Authentication authentication) {
+        String email = authentication.getName();
+        return userService.findByEmail(email);
     }
 
 }
