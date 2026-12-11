@@ -9,19 +9,22 @@
       <h2>My Profile</h2>
       <p class="text-muted">Manage your personal information</p>
 
-      <input type="hidden" id="userId">
-
       <div class="mb-3">
         <label for="fullNameDetails" class="form-label">Full Name</label>
-        <input type="text" class="form-control" id="fullNameDetails">
+        <input type="text"
+               class="form-control"
+               id="fullNameDetails">
       </div>
 
       <div class="mb-3">
         <label for="emailDetails" class="form-label">Email</label>
-        <input type="email" class="form-control" id="emailDetails">
+        <input type="email"
+               class="form-control"
+               id="emailDetails">
       </div>
 
-      <button type="button" class="btn btn-dark"
+      <button type="button"
+              class="btn btn-dark"
               onclick="updateUserProfile()">
         SAVE CHANGES
       </button>
@@ -29,35 +32,6 @@
 
     <script type="text/javascript">
 
-
-      function updateUserProfile() {
-        const userId = document.getElementById("userId").value;
-        const email = document.getElementById("emailDetails").value.trim();
-        const username = document.getElementById("fullNameDetails").value.trim();
-
-        const body = {
-          id: Number(userId),
-          username: username,
-          email: email
-        };
-
-        const httpRequest = new XMLHttpRequest();
-        httpRequest.open("PUT", "/user", true);
-        httpRequest.setRequestHeader("Content-Type", "application/json");
-
-        httpRequest.onreadystatechange = function () {
-          if (httpRequest.readyState === XMLHttpRequest.DONE) {
-            if (httpRequest.status === 200) {
-              alert("Profile updated successfully!");
-            } else {
-              alert("Update failed: " + httpRequest.status);
-              console.log(httpRequest.responseText);
-            }
-          }
-        };
-
-        httpRequest.send(JSON.stringify(body));
-      }
 
       function loadUserProfile() {
         fetch("/user/me")
@@ -68,7 +42,6 @@
                   return response.json();
                 })
                 .then(user => {
-                  document.getElementById("userId").value = user.id;
                   document.getElementById("fullNameDetails").value = user.username;
                   document.getElementById("emailDetails").value = user.email;
                 })
@@ -78,7 +51,40 @@
                 });
       }
 
-      loadUserProfile();
+
+      function updateUserProfile() {
+
+        const username = document.getElementById("fullNameDetails").value.trim();
+        const email = document.getElementById("emailDetails").value.trim();
+
+        const body = {
+          username: username,
+          email: email
+        };
+
+        fetch("/user/profile", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        })
+                .then(response => {
+                  if (!response.ok) {
+                    throw new Error("Update failed");
+                  }
+                  return response.json();
+                })
+                .then(user => {
+                  alert("Profile updated successfully!");
+                })
+                .catch(error => {
+                  console.error(error);
+                  alert("Could not update profile");
+                });
+      }
+
+      document.addEventListener("DOMContentLoaded", loadUserProfile);
 
 
     </script>

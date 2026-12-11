@@ -40,8 +40,31 @@ public class UserRestController {
 
     @GetMapping("/me")
     public User getCurrentUser(Authentication authentication) {
+
         String email = authentication.getName();
-        return userService.findByEmail(email);
+
+        System.out.println("AUTHENTICATED USER: " + email);
+
+        User user = userService.findByEmail(email);
+
+        System.out.println("FOUND USER: " + user);
+
+        return user;
+    }
+
+    @PutMapping("/profile")
+    public User updateProfile(
+            @RequestBody User updatedUser,
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        User currentUser = userService.findByEmail(email);
+
+        currentUser.setUsername(updatedUser.getUsername());
+        currentUser.setEmail(updatedUser.getEmail());
+
+        return userService.updateUser(currentUser);
     }
 
 }
